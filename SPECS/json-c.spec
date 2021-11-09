@@ -16,7 +16,7 @@
 
 Name:           json-c
 Version:        0.13.1
-Release:        0.4%{?dist}
+Release:        2%{?dist}
 Summary:        JSON implementation in C
 
 License:        MIT
@@ -25,6 +25,9 @@ Source0:        %{url}/archive/%{name}-%{version}-%{reldate}.tar.gz
 %if 0%{?bootstrap}
 Source1:        %{url}/archive/%{name}-%{version_old}-%{reldate_old}.tar.gz
 %endif
+# CVE-2020-12762 json-c: integer overflow and out-of-bounds write via a large JSON file
+# rhbz#1835626
+Patch0:		json-c-int-overflow.patch
 
 BuildRequires:  libtool
 
@@ -166,6 +169,13 @@ end
 
 
 %changelog
+* Thu May 20 2021 Joe Orton <jorton@redhat.com> - 0.13.1-2
+- rebuild (#1954436)
+
+* Thu Apr 15 2021 Tomas Korbar <tkorbar@redhat.com> - 0.13.1-1
+- Fix CVE-2020-12762 out-of-bounds write via a large JSON file
+- Resolves: rhbz#1835626
+
 * Wed Feb 03 2021 Petr Menšík <pemensik@redhat.com> - 0.13.1-0.4
 - Move json-c-devel to AppStream
 
