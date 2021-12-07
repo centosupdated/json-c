@@ -26,7 +26,7 @@
 
 Name:           json-c
 Version:        0.14
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        JSON implementation in C
 
 License:        MIT
@@ -41,6 +41,9 @@ Patch0004:      %{url}/pull/618.patch#/%{name}-0.14-test_deep_copy_fix_assertion
 Patch0005:      %{url}/pull/619.patch#/%{name}-0.14-cmake_fix_out_of_tree_build_for_Doxygen_documentation.patch
 Patch0006:      %{url}/pull/622.patch#/%{name}-0.14-move_Doxyfile_into_doc_subdir.patch
 Patch0007:      %{url}/commit/4a546e7b2f471157c6f479df1ef687864fcbd89e.patch#/%{name}-0.14-arraylist_optimizations.patch
+# Start providing versioned symbols
+# rhbz#2001067
+Patch0008:	json-c-0.14-versioned-symbols.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc
@@ -147,6 +150,10 @@ unset USE_VALGRIND
 
 
 %changelog
+* Tue Sep 14 2021 Tomas Korbar <tkorbar@redhat.com> - 0.14-11
+- Start providing versioned symbols
+- Resolves: rhbz#2001067
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.14-10
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
