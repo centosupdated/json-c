@@ -16,7 +16,7 @@
 
 Name:           json-c
 Version:        0.13.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        JSON implementation in C
 
 License:        MIT
@@ -28,6 +28,9 @@ Source1:        %{url}/archive/%{name}-%{version_old}-%{reldate_old}.tar.gz
 # CVE-2020-12762 json-c: integer overflow and out-of-bounds write via a large JSON file
 # rhbz#1835626
 Patch0:		json-c-int-overflow.patch
+# patch for support of versioned symbols
+# rhbz#2001063
+Patch1:		json-c-versioned-symbols.patch
 
 BuildRequires:  libtool
 
@@ -84,6 +87,9 @@ popd
 
 
 %build
+# it is easier and more efficient to add version script flag
+# here instead of having to rebuild the configure script
+LDFLAGS="%{build_ldflags} -Wl,--version-script,${PWD}/json-c.sym"
 %configure               \
   --disable-silent-rules \
   --disable-static       \
@@ -169,6 +175,10 @@ end
 
 
 %changelog
+* Tue Sep 14 2021 Tomas Korbar <tkorbar@redhat.com> - 0.13.1-3
+- Start versioning symbols when building library
+- Resolves: rhbz#2001063
+
 * Thu May 20 2021 Joe Orton <jorton@redhat.com> - 0.13.1-2
 - rebuild (#1954436)
 
